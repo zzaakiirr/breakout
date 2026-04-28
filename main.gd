@@ -63,9 +63,7 @@ func generate_bricks() -> void:
 
 		for col in range(BRICKS_PER_ROW):
 			var brick = generate_brick(x, y, color, brick_width, BRICK_HEIGHT)
-
 			add_child(brick)
-			brick.name = "Brick"
 
 			x += brick_width + BRICKS_PADDING
 

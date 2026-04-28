@@ -13,7 +13,7 @@ func _physics_process(delta: float) -> void:
 	if collision:
 		velocity = velocity.bounce(collision.get_normal())
 		var collider = collision.get_collider()
-		if collider.name.contains("Brick"):
+		if collider.is_in_group("bricks"):
 			hit_brick.emit(collider)
 
 
