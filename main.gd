@@ -118,6 +118,7 @@ func _on_ball_hit_brick(brick: Variant) -> void:
 	remove_child(brick)
 	brick.queue_free()
 
+	$ImpactSound.play()
 	set_score(score + 1)
 
 	var bricks_size = get_tree().get_nodes_in_group("bricks").size()

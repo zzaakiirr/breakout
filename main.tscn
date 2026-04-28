@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cnyj7jvq0eroh" path="res://brick.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://mtk7bl61ymcj" path="res://paddle.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://64wvkg66v44a" path="res://ball.tscn" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://lks5nhjniyrx" path="res://sfx_impact.wav" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=1448350343]
 script = ExtResource("1_1bvp3")
@@ -57,6 +58,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 42
 text = "GAME OVER"
+
+[node name="ImpactSound" type="AudioStreamPlayer2D" parent="." unique_id=1919095793]
+stream = ExtResource("6_7mycd")
 
 [connection signal="hit_brick" from="Ball" to="." method="_on_ball_hit_brick"]
 [connection signal="missed" from="Ball" to="." method="_on_ball_missed"]
