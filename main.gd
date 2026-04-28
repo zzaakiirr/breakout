@@ -47,6 +47,8 @@ func reset_game() -> void:
 
 
 func generate_bricks() -> void:
+	get_tree().call_group("bricks", "queue_free")
+
 	var left_offset = $LeftWall.get_node("CollisionShape2D").shape.size.x
 	var right_offset = $RightWall.get_node("CollisionShape2D").shape.size.x
 	var top_offset = $Ceiling.position.y + $Ceiling.get_node("CollisionShape2D").shape.size.x
