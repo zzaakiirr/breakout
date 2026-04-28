@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://fop01yrfd6on"]
 
+[ext_resource type="Script" uid="uid://c83crewt6mef8" path="res://main.gd" id="1_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://dulm0miepr5ou" path="res://wall.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://cnyj7jvq0eroh" path="res://brick.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://mtk7bl61ymcj" path="res://paddle.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://64wvkg66v44a" path="res://ball.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=1448350343]
+script = ExtResource("1_1bvp3")
+brick_scene = ExtResource("2_0xm2m")
 
 [node name="LeftWall" parent="." unique_id=52542061 instance=ExtResource("1_ig7tw")]
-
-[node name="Brick" parent="." unique_id=123875840 instance=ExtResource("2_0xm2m")]
-position = Vector2(24, 24)
 
 [node name="RightWall" parent="." unique_id=608005591 instance=ExtResource("1_ig7tw")]
 position = Vector2(1128, 0)
@@ -21,3 +22,6 @@ scale = Vector2(1, 1.704)
 
 [node name="Paddle" parent="." unique_id=1041647040 instance=ExtResource("3_h2yge")]
 position = Vector2(456, 600)
+
+[node name="Ball" parent="." unique_id=1045714048 instance=ExtResource("5_lquwl")]
+position = Vector2(552, 553)
