@@ -129,7 +129,7 @@ func _on_ball_hit_brick(brick: Variant) -> void:
 
 func accelerate_ball() -> void:
 	$Ball.velocity *= 1.1
-	$Ball.velocity.y = min($Ball.velocity.y, $Ball.max_speed)
+	$Ball.velocity.limit_length($Ball.max_speed)
 
 
 func set_score(value) -> void:
