@@ -55,7 +55,7 @@ func generate_bricks() -> void:
 	var top_offset = $Ceiling.position.y + $Ceiling.get_node("CollisionShape2D").shape.size.x
 
 	var available_width = screen_size.x - left_offset - right_offset
-	var brick_width = available_width / BRICKS_PER_ROW - 2.2 # No idea where 2.2 comes from, it just works... - (BRICKS_PADDING * (BRICKS_PER_ROW - 1))
+	var brick_width = (available_width - BRICKS_PADDING * (BRICKS_PER_ROW + 1)) / BRICKS_PER_ROW
 
 	for row in range(BRICKS_ROWS):
 		var x = left_offset + BRICKS_PADDING
