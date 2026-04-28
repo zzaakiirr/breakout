@@ -95,6 +95,8 @@ func stop_game() -> void:
 
 	$Paddle.movable = false
 	$GameOverLabel.show()
+
+	$Ball.velocity = Vector2.ZERO
 	$Ball.hide()
 
 
