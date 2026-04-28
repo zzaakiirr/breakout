@@ -4,7 +4,7 @@ extends Node2D
 const BRICKS_PER_ROW = 10
 const BRICKS_ROWS = 5
 const BRICKS_PADDING = 2
-const BRICK_HEIGHT = 32
+const BRICK_HEIGHT = 32.0
 
 @export var brick_scene: PackedScene
 @export var health : int = 3
@@ -42,11 +42,8 @@ func reset_game() -> void:
 	generate_bricks()
 	reset_ball()
 
-	health = 3
-	$HealthLabel.text = "HEALTH: " + str(health)
-
-	score = 0
-	$ScoreLabel.text = "SCORE: " + str(score)
+	set_health(3)
+	set_score(0)
 
 
 func generate_bricks() -> void:
@@ -60,27 +57,35 @@ func generate_bricks() -> void:
 	for row in range(BRICKS_ROWS):
 		var x = left_offset + BRICKS_PADDING
 		var y = top_offset + row * BRICK_HEIGHT + BRICKS_PADDING
+		var color = Color(randf(), randf(), randf())
 
 		for col in range(BRICKS_PER_ROW):
-			var brick = brick_scene.instantiate()
-			brick.add_to_group("bricks")
-
-			brick.position.x = x
-			brick.position.y = y
-
-			var color_rect = brick.get_node("ColorRect")
-			color_rect.size =  Vector2(brick_width, BRICK_HEIGHT)
-
-			var collision_shape = brick.get_node("CollisionShape2D")
-			collision_shape.shape.size = Vector2(brick_width, BRICK_HEIGHT)
-			collision_shape.position = Vector2(brick_width / 2.0, BRICK_HEIGHT / 2.0)
+			var brick = generate_brick(x, y, color, brick_width, BRICK_HEIGHT)
 
 			add_child(brick)
 			brick.name = "Brick"
-			
+
 			x += brick_width + BRICKS_PADDING
 
 		top_offset += BRICKS_PADDING
+
+
+func generate_brick(x: float, y: float, color: Color, width: float, height: float = BRICK_HEIGHT) -> StaticBody2D:
+	var brick = brick_scene.instantiate()
+	brick.add_to_group("bricks")
+
+	brick.position.x = x
+	brick.position.y = y
+
+	var color_rect = brick.get_node("ColorRect")
+	color_rect.size = Vector2(width, height)
+	color_rect.color = color
+
+	var collision_shape = brick.get_node("CollisionShape2D")
+	collision_shape.shape.size = Vector2(width, height)
+	collision_shape.position = Vector2(width / 2.0, height / 2.0)
+
+	return brick
 
 
 func stop_game() -> void:
@@ -98,9 +103,8 @@ func reset_ball() -> void:
 
 
 func _on_ball_missed() -> void:
-	health -= 1
-	$HealthLabel.text = "HEALTH: " + str(health)
-	
+	set_health(health - 1)
+
 	if health == 0:
 		stop_game()
 	else:
@@ -111,9 +115,8 @@ func _on_ball_hit_brick(brick: Variant) -> void:
 	remove_child(brick)
 	brick.queue_free()
 
-	score += 1
-	$ScoreLabel.text = "SCORE: " + str(score)
-	
+	set_score(score + 1)
+
 	var bricks_size = get_tree().get_nodes_in_group("bricks").size()
 	if bricks_size == 0:
 		stop_game()
@@ -124,3 +127,13 @@ func _on_ball_hit_brick(brick: Variant) -> void:
 func accelerate_ball() -> void:
 	$Ball.velocity *= 1.1
 	$Ball.velocity.y = min($Ball.velocity.y, $Ball.max_speed)
+
+
+func set_score(value) -> void:
+	score = value
+	$ScoreLabel.text = "SCORE: " + str(value)
+
+
+func set_health(value) -> void:
+	health = value
+	$HealthLabel.text = "HEALTH: " + str(health)
