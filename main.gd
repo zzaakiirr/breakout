@@ -1,8 +1,8 @@
 extends Node2D
 
 
-const BRICKS_PER_ROW = 1
-const BRICKS_ROWS = 1
+const BRICKS_PER_ROW = 10
+const BRICKS_ROWS = 5
 const BRICKS_PADDING = 2
 const BRICK_HEIGHT = 32
 
@@ -11,6 +11,7 @@ const BRICK_HEIGHT = 32
 
 var screen_size: Vector2i
 var score : int = 0
+var game_over : bool = false
 
 
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
-		if get_tree().get_nodes_in_group("bricks").size() == 0: # TOD0: game_over flag?
+		if game_over:
 			reset_game()
 		elif $Ball.velocity.is_zero_approx():
 			pass_ball()
@@ -32,6 +33,8 @@ func pass_ball() -> void:
 
 
 func reset_game() -> void:
+	game_over = false
+
 	$Ball.show()
 	$Paddle.movable = true
 	$GameOverLabel.hide()
@@ -60,14 +63,17 @@ func generate_bricks() -> void:
 
 		for col in range(BRICKS_PER_ROW):
 			var brick = brick_scene.instantiate()
-			print("added a brick")
 			brick.add_to_group("bricks")
 
 			brick.position.x = x
 			brick.position.y = y
 
-			brick.get_node("ColorRect").size =  Vector2(brick_width, BRICK_HEIGHT)
-			brick.get_node("CollisionShape2D").shape.size = Vector2(brick_width, BRICK_HEIGHT)
+			var color_rect = brick.get_node("ColorRect")
+			color_rect.size =  Vector2(brick_width, BRICK_HEIGHT)
+
+			var collision_shape = brick.get_node("CollisionShape2D")
+			collision_shape.shape.size = Vector2(brick_width, BRICK_HEIGHT)
+			collision_shape.position = Vector2(brick_width / 2.0, BRICK_HEIGHT / 2.0)
 
 			add_child(brick)
 			brick.name = "Brick"
@@ -78,6 +84,8 @@ func generate_bricks() -> void:
 
 
 func stop_game() -> void:
+	game_over = true
+
 	$Paddle.movable = false
 	$GameOverLabel.show()
 	$Ball.hide()
