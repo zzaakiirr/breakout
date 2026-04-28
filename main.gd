@@ -7,29 +7,23 @@ const BRICKS_PADDING = 2
 const BRICK_HEIGHT = 32
 
 @export var brick_scene: PackedScene
+@export var health : int = 3
 
 var screen_size: Vector2i
-var health : int = 3
 var score : int = 0
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	screen_size = get_window().size
-	start_game()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	reset_game()
 
 
 func _input(event: InputEvent) -> void:
-	if get_tree().get_nodes_in_group("bricks").size() == 0:
-		start_game()
-
-	if $Ball.velocity.is_zero_approx() and event.is_action_pressed("ui_accept"):
-		pass_ball()
-		
+	if event.is_action_pressed("ui_accept"):
+		if get_tree().get_nodes_in_group("bricks").size() == 0: # TOD0: game_over flag?
+			reset_game()
+		elif $Ball.velocity.is_zero_approx():
+			pass_ball()
 
 
 func pass_ball() -> void:
@@ -37,7 +31,7 @@ func pass_ball() -> void:
 	$Ball.velocity = Vector2(x, -$Ball.speed)
 
 
-func start_game() -> void:
+func reset_game() -> void:
 	$Ball.show()
 	$Paddle.movable = true
 	$GameOverLabel.hide()
@@ -90,7 +84,7 @@ func stop_game() -> void:
 
 
 func reset_ball() -> void:
-	$Ball.position.x = screen_size.x / 2
+	$Ball.position.x = screen_size.x / 2.0
 	$Ball.position.y = $Paddle.position.y - 50
 	$Ball.velocity = Vector2.ZERO
 
