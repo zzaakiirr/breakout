@@ -7,10 +7,11 @@ const BRICKS_PADDING = 2
 const BRICK_HEIGHT = 32.0
 
 @export var brick_scene: PackedScene
-@export var health : int = 3
+@export var max_health : int = 3
 
 var screen_size: Vector2i
 var score : int = 0
+var health : int
 var game_over : bool = false
 
 
@@ -42,7 +43,7 @@ func reset_game() -> void:
 	generate_bricks()
 	reset_ball()
 
-	set_health(3)
+	set_health(max_health)
 	set_score(0)
 
 
