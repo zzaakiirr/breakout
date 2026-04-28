@@ -1,13 +1,16 @@
 extends Node2D
 
 
-const BRICKS_PER_ROW = 10
-const BRICKS_ROWS = 5
+const BRICKS_PER_ROW = 1
+const BRICKS_ROWS = 1
 const BRICKS_PADDING = 2
 const BRICK_HEIGHT = 32
 
 @export var brick_scene: PackedScene
-var screen_size
+
+var screen_size: Vector2i
+var health : int = 3
+var score : int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,14 +24,32 @@ func _process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if get_tree().get_nodes_in_group("bricks").size() == 0:
+		start_game()
+
 	if $Ball.velocity.is_zero_approx() and event.is_action_pressed("ui_accept"):
-		var x = randi_range(-200, 200)
-		$Ball.velocity = Vector2(x, -$Ball.speed)
+		pass_ball()
+		
+
+
+func pass_ball() -> void:
+	var x = randi_range(-200, 200)
+	$Ball.velocity = Vector2(x, -$Ball.speed)
 
 
 func start_game() -> void:
+	$Ball.show()
 	$Paddle.movable = true
+	$GameOverLabel.hide()
+
 	generate_bricks()
+	reset_ball()
+
+	health = 3
+	$HealthLabel.text = "HEALTH: " + str(health)
+
+	score = 0
+	$ScoreLabel.text = "SCORE: " + str(score)
 
 
 func generate_bricks() -> void:
@@ -45,6 +66,8 @@ func generate_bricks() -> void:
 
 		for col in range(BRICKS_PER_ROW):
 			var brick = brick_scene.instantiate()
+			print("added a brick")
+			brick.add_to_group("bricks")
 
 			brick.position.x = x
 			brick.position.y = y
@@ -62,6 +85,8 @@ func generate_bricks() -> void:
 
 func stop_game() -> void:
 	$Paddle.movable = false
+	$GameOverLabel.show()
+	$Ball.hide()
 
 
 func reset_ball() -> void:
@@ -71,4 +96,29 @@ func reset_ball() -> void:
 
 
 func _on_ball_missed() -> void:
-	reset_ball()
+	health -= 1
+	$HealthLabel.text = "HEALTH: " + str(health)
+	
+	if health == 0:
+		stop_game()
+	else:
+		reset_ball()
+
+
+func _on_ball_hit_brick(brick: Variant) -> void:
+	remove_child(brick)
+	brick.queue_free()
+
+	score += 1
+	$ScoreLabel.text = "SCORE: " + str(score)
+	
+	var bricks_size = get_tree().get_nodes_in_group("bricks").size()
+	if bricks_size == 0:
+		stop_game()
+	else:
+		accelerate_ball()
+
+
+func accelerate_ball() -> void:
+	$Ball.velocity *= 1.1
+	$Ball.velocity.y = min($Ball.velocity.y, $Ball.max_speed)

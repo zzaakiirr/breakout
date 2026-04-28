@@ -24,10 +24,10 @@ rotation = 1.5707964
 scale = Vector2(1, 1.704)
 
 [node name="Paddle" parent="." unique_id=1041647040 instance=ExtResource("3_h2yge")]
-position = Vector2(456, 600)
+position = Vector2(480, 600)
 
 [node name="Ball" parent="." unique_id=1045714048 instance=ExtResource("5_lquwl")]
-position = Vector2(552, 553)
+position = Vector2(576, 552)
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1534007094]
 offset_left = 8.0
@@ -43,4 +43,20 @@ offset_right = 272.0
 offset_bottom = 31.0
 text = "HEALTH: 3"
 
+[node name="GameOverLabel" type="Label" parent="." unique_id=198037244]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 456.0
+offset_top = 328.0
+offset_right = 696.0
+offset_bottom = 386.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "GAME OVER"
+
+[connection signal="hit_brick" from="Ball" to="." method="_on_ball_hit_brick"]
 [connection signal="missed" from="Ball" to="." method="_on_ball_missed"]
