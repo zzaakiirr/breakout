@@ -15,6 +15,13 @@ run/main_scene="uid://fop01yrfd6on"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[layer_names]
+
+2d_physics/layer_1="walls"
+2d_physics/layer_2="ball"
+2d_physics/layer_3="paddle"
+2d_physics/layer_4="bricks"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

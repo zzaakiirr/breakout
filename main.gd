@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if $Ball.velocity.is_zero_approx() and event.is_action_pressed("ui_accept"):
-		$Ball.velocity = Vector2(0, -$Ball.speed)
+		$Ball.velocity = Vector2(10, -$Ball.speed)
 
 
 func start_game() -> void:
