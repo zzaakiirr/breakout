@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cv6r2wbfv4e8f"]
+
+[ext_resource type="Texture2D" uid="uid://b880amq4odkvu" path="res://paddle.png" id="1_0sbc1"]
+[ext_resource type="Script" uid="uid://daeu1x5ao40ru" path="res://paddle.gd" id="1_tbytw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbytw"]
+size = Vector2(4.766615, 20.174156)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1499164294]
+script = ExtResource("1_tbytw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1103426702]
+texture = ExtResource("1_0sbc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=380373548]
+position = Vector2(5.364418e-07, 0)
+scale = Vector2(3.3566794, 4.758563)
+shape = SubResource("RectangleShape2D_tbytw")

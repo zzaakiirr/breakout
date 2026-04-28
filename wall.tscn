@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dulm0miepr5ou"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oh6kn"]
+size = Vector2(24, 647.09814)
+
+[node name="Wall" type="StaticBody2D" unique_id=52542061]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1933934245]
+offset_right = 24.0
+offset_bottom = 648.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1867532825]
+position = Vector2(12, 324)
+scale = Vector2(1, 1.0013937)
+shape = SubResource("RectangleShape2D_oh6kn")

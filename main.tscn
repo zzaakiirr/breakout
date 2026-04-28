@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://fop01yrfd6on"]
+
+[ext_resource type="PackedScene" uid="uid://dulm0miepr5ou" path="res://wall.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=1448350343]
+
+[node name="LeftWall" parent="." unique_id=52542061 instance=ExtResource("1_ig7tw")]
+
+[node name="RightWall" parent="." unique_id=608005591 instance=ExtResource("1_ig7tw")]
+position = Vector2(1128, 0)
+
+[node name="Ceiling" parent="." unique_id=323256081 instance=ExtResource("1_ig7tw")]
+position = Vector2(1128, 3.6379784e-12)
+rotation = 1.5707964
+scale = Vector2(1, 1.704)
